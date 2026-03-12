@@ -4,36 +4,32 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 
 type Extracted = {
-  businessProblem: string;
-  solution: string;
-  outcome: string;
-  metrics: string;
-  audience: string;
-  proofPoints: string;
+  businessGoal: string;
+  userProblem: string;
+  proposedSolution: string;
+  stakeholders: string;
+  dependencies: string;
+  constraints: string;
   missingInfo: string;
   confidence: string;
 };
 
 type Output = {
   extracted: Extracted;
-  structuredInsight: string;
-  businessImpactSummary: string;
-  caseStudyShort: string;
-  caseStudyFull: string;
-  linkedinExecutive: string;
-  linkedinThoughtLeadership: string;
-  linkedinConcise: string;
-  newsletterBlurb: string;
-  blogAngle: string;
-  campaignAngle: string;
+  deliverySummary: string;
+  problemStatement: string;
+  userStory: string;
+  acceptanceCriteria: string;
+  functionalRequirements: string;
+  uxContentConsiderations: string;
+  dependenciesOpenQuestions: string;
+  readinessAssessment: string;
+  risksBlockers: string;
+  recommendedNextSteps: string;
+  successMetricsTestIdeas: string;
 };
 
-type TabKey =
-  | 'summary'
-  | 'caseStudy'
-  | 'linkedin'
-  | 'marketing'
-  | 'signal';
+type TabKey = 'summary' | 'story' | 'requirements' | 'decision' | 'signal';
 
 function Chip({
   children,
@@ -126,14 +122,14 @@ export default function Home() {
             </div>
             <div>
               <p className="text-sm font-semibold text-white">Signal to Story</p>
-              <p className="text-xs text-white/45">AI-assisted marketing workflow</p>
+              <p className="text-xs text-white/45">AI Product Owner workflow</p>
             </div>
           </div>
 
           <div className="hidden gap-2 md:flex">
-            <Chip>Grounded outputs</Chip>
-            <Chip>Technical storytelling</Chip>
-            <Chip>Multi-format content</Chip>
+            <Chip>Story-ready inputs</Chip>
+            <Chip>Delivery clarity</Chip>
+            <Chip>Decision support</Chip>
           </div>
         </motion.div>
 
@@ -143,27 +139,26 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.05 }}
           >
-            <Chip active>AI-first content orchestration</Chip>
+            <Chip active>Discovery-to-delivery workflow</Chip>
 
             <h1 className="mt-6 max-w-5xl text-5xl font-semibold leading-[0.93] tracking-tight text-white md:text-7xl">
-              Turn raw project notes
+              Turn fragmented notes
               <br />
-              into market-ready
+              into sprint-ready
               <br />
-              strategic content.
+              delivery decisions.
             </h1>
 
             <p className="mt-6 max-w-2xl text-lg leading-8 text-white/60">
-              Signal to Story is an AI-assisted marketing workflow that extracts
-              business signal from fragmented delivery inputs and transforms it into
-              grounded case studies, thought-leadership content, campaign hooks, and
-              executive-ready narratives.
+              Signal to Story is an AI-assisted Product Owner workflow that turns
+              messy stakeholder, UX, content, and technical inputs into clear user
+              stories, requirements, readiness assessments, and next-step guidance.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
               <Chip>Extract signal</Chip>
-              <Chip>Generate content variants</Chip>
-              <Chip>Surface missing info</Chip>
+              <Chip>Structure requirements</Chip>
+              <Chip>Assess readiness</Chip>
             </div>
           </motion.div>
 
@@ -175,25 +170,25 @@ export default function Home() {
           >
             <div className="mb-5 flex items-center justify-between">
               <p className="text-sm font-medium text-white">Workflow preview</p>
-              <Chip>Marketing engine</Chip>
+              <Chip>PO copilot</Chip>
             </div>
 
             <div className="space-y-3">
               {[
                 [
                   '01',
-                  'Extract business signal',
-                  'Identify the business problem, solution, outcomes, and proof points from messy source notes.',
+                  'Extract signal',
+                  'Identify the business goal, user problem, dependencies, constraints, and missing information.',
                 ],
                 [
                   '02',
-                  'Generate market-ready assets',
-                  'Create summaries, case studies, POV posts, newsletter copy, and campaign angles from one input.',
+                  'Generate delivery outputs',
+                  'Create user stories, acceptance criteria, functional requirements, and UX/content considerations.',
                 ],
                 [
                   '03',
-                  'Maintain quality',
-                  'Surface missing information and preserve factual boundaries to reduce generic or invented output.',
+                  'Support decisions',
+                  'Assess readiness, flag blockers, recommend next steps, and suggest success metrics or test ideas.',
                 ],
               ].map(([num, title, desc]) => (
                 <div
@@ -226,16 +221,16 @@ export default function Home() {
               <div>
                 <p className="text-base font-medium text-white">Why this exists</p>
                 <p className="mt-2 text-sm leading-7 text-white/55">
-                  High-value project wins often stay buried in technical notes,
-                  internal updates, and fragmented delivery detail. This workflow
-                  reduces the gap between raw project knowledge and reusable
-                  marketing assets.
+                  Product teams often receive business, UX, content, and technical
+                  inputs in fragmented form. This workflow reduces the time and ambiguity
+                  involved in translating those inputs into sprint-ready delivery artifacts
+                  and clearer execution decisions.
                 </p>
 
                 <textarea
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Example: Client had fragmented onboarding workflows across regions, causing delays and inconsistent data capture. A new AI-assisted intake and routing flow was introduced, with human review for low-confidence cases. The process reduced onboarding time by 38% and improved visibility into exception handling."
+                  placeholder="Example: Marketing needs a new device launch page with clearer messaging, updated CTA placement, and SEO alignment. UX wants above-the-fold clarity and a simpler comparison flow. Dev can reuse the existing page template but needs a new content field and analytics tagging. Content Design needs confirmation on hierarchy and CTA copy."
                   className="mt-5 min-h-[260px] w-full rounded-[26px] border border-white/10 bg-black/20 px-4 py-4 text-sm leading-7 text-white outline-none transition placeholder:text-white/25 focus:border-white/20 focus:bg-black/25"
                 />
 
@@ -250,8 +245,8 @@ export default function Home() {
                       className="w-full rounded-[18px] border border-white/10 bg-black/20 px-4 py-3 text-sm text-white/80 outline-none transition focus:border-white/20"
                     >
                       <option value="professional">Professional</option>
-                      <option value="thought leadership">Thought leadership</option>
                       <option value="concise">Concise</option>
+                      <option value="structured">Structured</option>
                     </select>
                   </div>
 
@@ -260,7 +255,7 @@ export default function Home() {
                       Workflow mode
                     </label>
                     <div className="rounded-[18px] border border-white/10 bg-black/20 px-4 py-3 text-sm text-white/70">
-                      Strategic marketing content
+                      Product delivery intake
                     </div>
                   </div>
                 </div>
@@ -270,7 +265,7 @@ export default function Home() {
                   disabled={loading || !notes.trim()}
                   className="mt-6 inline-flex w-full items-center justify-center rounded-[20px] bg-white px-5 py-3.5 text-sm font-medium text-[#0B1020] shadow-[0_10px_30px_rgba(255,255,255,0.08)] transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                  {loading ? 'Generating assets...' : 'Generate assets'}
+                  {loading ? 'Generating delivery outputs...' : 'Generate delivery outputs'}
                 </button>
 
                 {error ? (
@@ -281,26 +276,26 @@ export default function Home() {
               <div>
                 <p className="text-base font-medium text-white">What this demonstrates</p>
                 <p className="mt-2 text-sm leading-7 text-white/55">
-                  One grounded input can become multiple strategic marketing outputs.
+                  One fragmented request can become multiple structured Product Owner outputs.
                 </p>
 
                 <div className="mt-5 grid gap-4 sm:grid-cols-2">
                   {[
                     [
-                      'Case study drafting',
-                      'Turns fragmented notes into reusable challenge, approach, and outcome narratives.',
+                      'User story creation',
+                      'Converts rough stakeholder asks into clear, sprint-ready user stories.',
                     ],
                     [
-                      'Thought-leadership creation',
-                      'Generates multiple POV-led content angles from one source input.',
+                      'Requirement clarity',
+                      'Structures functional requirements and reduces ambiguity before work starts.',
                     ],
                     [
-                      'Newsletter and blog planning',
-                      'Produces channel-ready newsletter blurbs and blog angles from the same story.',
+                      'Readiness assessment',
+                      'Flags whether a request is truly ready for sprint planning or still needs clarification.',
                     ],
                     [
-                      'Campaign positioning',
-                      'Develops a market-facing campaign angle with audience, hook, and CTA.',
+                      'Decision support',
+                      'Surfaces blockers, next steps, and measurable success ideas for better execution.',
                     ],
                   ].map(([title, desc]) => (
                     <div
@@ -314,12 +309,10 @@ export default function Home() {
                 </div>
 
                 <div className="mt-5 rounded-[26px] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.03))] p-5">
-                  <p className="text-sm font-semibold text-white">Built for AI-first marketing</p>
+                  <p className="text-sm font-semibold text-white">Built for Product Owners</p>
                   <p className="mt-2 text-sm leading-7 text-white/55">
-                    Designed as an exploration of how AI can support content
-                    orchestration, case-study storytelling, campaign thinking, and
-                    strategic narrative generation without falling into generic or
-                    ungrounded output.
+                    Designed as an exploration of how AI can support backlog readiness,
+                    story quality, cross-functional alignment, and stronger discovery-to-delivery execution.
                   </p>
                 </div>
               </div>
@@ -336,16 +329,16 @@ export default function Home() {
           <div className="mb-5">
             <p className="text-base font-medium text-white">Results workspace</p>
             <p className="mt-2 text-sm leading-7 text-white/55">
-              Generated outputs are organized by strategy, story, channel, and source signal.
+              Generated outputs are organized by summary, story, requirements, decision support, and source signal.
             </p>
           </div>
 
           <div className="flex flex-wrap gap-2">
             {[
-              ['summary', 'Strategic Summary'],
-              ['caseStudy', 'Case Study'],
-              ['linkedin', 'POV Variants'],
-              ['marketing', 'Marketing Outputs'],
+              ['summary', 'Delivery Summary'],
+              ['story', 'User Story'],
+              ['requirements', 'Requirements'],
+              ['decision', 'Decision Support'],
               ['signal', 'Signal Layer'],
             ].map(([key, label]) => (
               <button
@@ -373,106 +366,102 @@ export default function Home() {
                   transition={{ duration: 0.25 }}
                   className="grid gap-5"
                 >
-                  <ResultCard title="Strategic summary">
+                  <ResultCard title="Delivery summary">
                     <p className="whitespace-pre-wrap">
-                      {result?.structuredInsight ||
-                        'A concise marketing-ready strategic summary will appear here.'}
+                      {result?.deliverySummary || 'A concise delivery summary will appear here.'}
                     </p>
                   </ResultCard>
 
-                  <ResultCard title="Business impact summary">
+                  <ResultCard title="Problem statement">
                     <p className="whitespace-pre-wrap">
-                      {result?.businessImpactSummary ||
-                        'A richer business impact summary will appear here.'}
-                    </p>
-                  </ResultCard>
-                </motion.div>
-              )}
-
-              {activeTab === 'caseStudy' && (
-                <motion.div
-                  key="caseStudy"
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.25 }}
-                  className="grid gap-5 lg:grid-cols-2"
-                >
-                  <ResultCard title="Case study short">
-                    <p className="whitespace-pre-wrap">
-                      {result?.caseStudyShort ||
-                        'A concise case study version will appear here.'}
-                    </p>
-                  </ResultCard>
-
-                  <ResultCard title="Case study full">
-                    <p className="whitespace-pre-wrap">
-                      {result?.caseStudyFull ||
-                        'A fuller case study draft will appear here.'}
+                      {result?.problemStatement || 'A clear problem statement will appear here.'}
                     </p>
                   </ResultCard>
                 </motion.div>
               )}
 
-              {activeTab === 'linkedin' && (
+              {activeTab === 'story' && (
                 <motion.div
-                  key="linkedin"
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.25 }}
-                  className="grid gap-4"
-                >
-                  <ResultCard title="Executive">
-                    <p className="whitespace-pre-wrap">
-                      {result?.linkedinExecutive ||
-                        'Executive-facing thought leadership will appear here.'}
-                    </p>
-                  </ResultCard>
-
-                  <ResultCard title="Thought leadership">
-                    <p className="whitespace-pre-wrap">
-                      {result?.linkedinThoughtLeadership ||
-                        'A broader POV-led content variant will appear here.'}
-                    </p>
-                  </ResultCard>
-
-                  <ResultCard title="Concise">
-                    <p className="whitespace-pre-wrap">
-                      {result?.linkedinConcise ||
-                        'A shorter narrative variant will appear here.'}
-                    </p>
-                  </ResultCard>
-                </motion.div>
-              )}
-
-              {activeTab === 'marketing' && (
-                <motion.div
-                  key="marketing"
+                  key="story"
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.25 }}
                   className="grid gap-5"
                 >
-                  <ResultCard title="Newsletter blurb">
+                  <ResultCard title="User story">
                     <p className="whitespace-pre-wrap">
-                      {result?.newsletterBlurb ||
-                        'A newsletter-ready blurb will appear here.'}
+                      {result?.userStory || 'A primary user story will appear here.'}
                     </p>
                   </ResultCard>
 
-                  <ResultCard title="Blog angle">
+                  <ResultCard title="Acceptance criteria">
                     <p className="whitespace-pre-wrap">
-                      {result?.blogAngle ||
-                        'A blog angle with headline and outline will appear here.'}
+                      {result?.acceptanceCriteria || 'Acceptance criteria will appear here.'}
+                    </p>
+                  </ResultCard>
+                </motion.div>
+              )}
+
+              {activeTab === 'requirements' && (
+                <motion.div
+                  key="requirements"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.25 }}
+                  className="grid gap-5"
+                >
+                  <ResultCard title="Functional requirements">
+                    <p className="whitespace-pre-wrap">
+                      {result?.functionalRequirements || 'Functional requirements will appear here.'}
                     </p>
                   </ResultCard>
 
-                  <ResultCard title="Campaign angle">
+                  <ResultCard title="UX / content considerations">
                     <p className="whitespace-pre-wrap">
-                      {result?.campaignAngle ||
-                        'A campaign angle with target audience, hook, and CTA will appear here.'}
+                      {result?.uxContentConsiderations || 'UX and content considerations will appear here.'}
+                    </p>
+                  </ResultCard>
+
+                  <ResultCard title="Dependencies / open questions">
+                    <p className="whitespace-pre-wrap">
+                      {result?.dependenciesOpenQuestions || 'Dependencies and open questions will appear here.'}
+                    </p>
+                  </ResultCard>
+                </motion.div>
+              )}
+
+              {activeTab === 'decision' && (
+                <motion.div
+                  key="decision"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.25 }}
+                  className="grid gap-5"
+                >
+                  <ResultCard title="Readiness assessment">
+                    <p className="whitespace-pre-wrap">
+                      {result?.readinessAssessment || 'A readiness assessment will appear here.'}
+                    </p>
+                  </ResultCard>
+
+                  <ResultCard title="Risks / blockers">
+                    <p className="whitespace-pre-wrap">
+                      {result?.risksBlockers || 'Risks and blockers will appear here.'}
+                    </p>
+                  </ResultCard>
+
+                  <ResultCard title="Recommended next steps">
+                    <p className="whitespace-pre-wrap">
+                      {result?.recommendedNextSteps || 'Recommended next steps will appear here.'}
+                    </p>
+                  </ResultCard>
+
+                  <ResultCard title="Success metrics / test ideas">
+                    <p className="whitespace-pre-wrap">
+                      {result?.successMetricsTestIdeas || 'Success metrics and test ideas will appear here.'}
                     </p>
                   </ResultCard>
                 </motion.div>
@@ -488,12 +477,12 @@ export default function Home() {
                   className="grid gap-4 md:grid-cols-2"
                 >
                   {[
-                    ['Business problem', result?.extracted.businessProblem],
-                    ['Solution', result?.extracted.solution],
-                    ['Outcome', result?.extracted.outcome],
-                    ['Metrics', result?.extracted.metrics],
-                    ['Audience', result?.extracted.audience],
-                    ['Proof points', result?.extracted.proofPoints],
+                    ['Business goal', result?.extracted.businessGoal],
+                    ['User problem', result?.extracted.userProblem],
+                    ['Proposed solution', result?.extracted.proposedSolution],
+                    ['Stakeholders', result?.extracted.stakeholders],
+                    ['Dependencies', result?.extracted.dependencies],
+                    ['Constraints', result?.extracted.constraints],
                     ['Missing info', result?.extracted.missingInfo],
                     ['Confidence', result?.extracted.confidence],
                   ].map(([label, value]) => (
